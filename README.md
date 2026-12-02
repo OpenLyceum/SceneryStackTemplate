@@ -16,7 +16,7 @@ A reusable SceneryStack simulation template for one or N screens, built with
 
 ## Quick Start
 
-Requires **Node 26+** (pinned in `.nvmrc`; `nvm use` picks it up). npm refuses to run
+Requires **Node 26+** (run `nvm alias default 26` to select it locally). npm refuses to run
 scripts on older Node. In Claude Code cloud sessions, `.claude/hooks/session-start.sh`
 installs Node 26 and dependencies automatically.
 

@@ -257,10 +257,10 @@ Playwright specs (no template-owned files).
 
 ## Commands
 
-**Node 26+ is required** (`.nvmrc`; `package.json` `engines`/`devEngines` with `onFail: error`).
+**Node 26+ is required** (`package.json` `engines`/`devEngines` with `onFail: error`; no `.nvmrc`).
 On Node 22 every npm script fails and the pre-commit hook silently skips. In cloud sessions,
 `.claude/hooks/session-start.sh` installs Node 26 via nvm, puts it on the session PATH, and runs
-`npm ci`. If `node -v` still shows < 26, run `nvm install` (reads `.nvmrc`) before anything else.
+`npm ci`. If `node -v` still shows < 26, run `nvm install 26` and `nvm alias default 26` before anything else.
 
 ```bash
 npm run lint && npm run check && npm run build && npm test
