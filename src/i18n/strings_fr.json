@@ -11,7 +11,11 @@
     },
     "currentDetails": "La simulation est dans son état initial.",
     "controls": {
-      "exampleControl": "Contrôle d'exemple"
+      "exampleControl": "Contrôle d'exemple",
+      "resetAllHelp": "Ramène la simulation à son état initial."
+    },
+    "responses": {
+      "resetAll": "La simulation a été réinitialisée à son état initial."
     }
   },
   "preferences": {

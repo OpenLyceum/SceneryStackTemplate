@@ -60,6 +60,10 @@ export type SimA11yStrings = {
   readonly currentDetailsStringProperty: ReadOnlyProperty<string>;
   readonly controls: {
     readonly exampleControlStringProperty: ReadOnlyProperty<string>;
+    readonly resetAllHelpStringProperty: ReadOnlyProperty<string>;
+  };
+  readonly responses: {
+    readonly resetAllStringProperty: ReadOnlyProperty<string>;
   };
 };
 

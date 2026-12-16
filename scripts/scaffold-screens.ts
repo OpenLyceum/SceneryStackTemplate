@@ -878,14 +878,18 @@ function replaceSeedRegion(text: string, path: string, name: string, replacement
 
 /** The template's commented example, renamed so compliance's placeholder grep stays clean. */
 const ACCESSIBLE_CONTROL_PATTERN = `    // Example (uncomment and adapt when you add a real control; add the
-    // \`a11y.controls.startButton\` string to every strings_*.json first):
+    // \`a11y.<screen>.controls.startButton*\` and \`responses.*\` strings to every
+    // strings_*.json first):
     //
-    //   const a11y = StringManager.getInstance().getA11yStrings();
     //   const startButton = new RectangularPushButton({
     //     ...FLAT_RECTANGULAR_BUTTON_OPTIONS, // flat appearance, not SceneryStack's default 3-D look
     //     content: someIcon,
-    //     listener: () => model.start(),
+    //     listener: () => {
+    //       model.start();
+    //       startButton.addAccessibleContextResponse(a11y.responses.startedStringProperty);
+    //     },
     //     accessibleName: a11y.controls.startButtonStringProperty,
+    //     accessibleHelpText: a11y.controls.startButtonHelpStringProperty,
     //   });
     //   this.addChild(startButton);
 `;
@@ -898,7 +902,7 @@ function stripScreenViewDemos(screens: ScreenSpec[]): void {
     view = replaceSeedRegion(view, path, "accessible-control", ACCESSIBLE_CONTROL_PATTERN);
     const importedText = /\/\* template-demo \*\/\s*Text\s*,?/g;
     const demoImports = /^import[^;]+;[ \t]*\/\/ template-demo[ \t]*\r?\n/gm;
-    if ([...view.matchAll(importedText)].length !== 1 || [...view.matchAll(demoImports)].length !== 2) {
+    if ([...view.matchAll(importedText)].length !== 1 || [...view.matchAll(demoImports)].length !== 1) {
       throw new Error(`${relative(ROOT, path)}: missing template demo import markers`);
     }
     view = view.replace(importedText, "").replace(demoImports, "");

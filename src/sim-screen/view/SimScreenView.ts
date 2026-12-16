@@ -26,7 +26,7 @@ import { ResetAllButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { name as packageName } from "../../../package.json"; // template-demo
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/SimButtonOptions.js";
-import { StringManager } from "../../i18n/StringManager.js"; // template-demo
+import { StringManager } from "../../i18n/StringManager.js";
 import SimColors from "../../SimColors.js";
 import { SCREEN_VIEW_MARGIN } from "../../SimConstants.js";
 import type { SimModel } from "../model/SimModel.js";
@@ -73,21 +73,29 @@ export class SimScreenView extends ScreenView {
 
     // seed:placeholder:end
 
-    // ── Accessibility: per-control names ────────────────────────────────────────
+    // ── Accessibility: per-control names, help text, and context responses ──────
     // EVERY interactive node must carry an `accessibleName` (and an
     // `accessibleHelpText` where useful), sourced from the StringManager `a11y`
     // string group — never a hard-coded English literal. Sun/scenery-phet controls
-    // (NumberControl, Checkbox, ComboBox, AquaRadioButtonGroup, …) accept it as an
-    // option; a draggable plain Node needs `tagName: "div", focusable: true` too.
+    // (NumberControl, Checkbox, ComboBox, AquaRadioButtonGroup, …) accept these as
+    // options; a draggable plain Node needs `tagName: "div", focusable: true` too.
+    // Announce the outcome of main interactions via `accessibleContextResponse*`
+    // options, `addAccessibleContextResponse(...)`, or slider
+    // `pdomCreateContextResponseAlert` (reuse an `Utterance` for repeated alerts).
+    const a11y = StringManager.getInstance().getA11yStrings();
+
     // seed:accessible-control:start
     // Example (uncomment and adapt when you add a real control):
     //
-    //   const a11y = StringManager.getInstance().getA11yStrings();
     //   const exampleButton = new RectangularPushButton({
     //     ...FLAT_RECTANGULAR_BUTTON_OPTIONS, // flat appearance, not SceneryStack's default 3-D look
     //     content: someIcon,
-    //     listener: () => model.doSomething(),
+    //     listener: () => {
+    //       model.doSomething();
+    //       exampleButton.addAccessibleContextResponse(a11y.responses.resetAllStringProperty);
+    //     },
     //     accessibleName: a11y.controls.exampleControlStringProperty,
+    //     accessibleHelpText: a11y.controls.resetAllHelpStringProperty,
     //   });
     //   this.addChild(exampleButton);
     // seed:accessible-control:end
@@ -96,6 +104,8 @@ export class SimScreenView extends ScreenView {
     // Always position at bottom-right (PhET convention).
     const resetAllButton = new ResetAllButton({
       ...FLAT_RESET_ALL_BUTTON_OPTIONS,
+      accessibleHelpText: a11y.controls.resetAllHelpStringProperty,
+      accessibleContextResponse: a11y.responses.resetAllStringProperty,
       listener: () => {
         model.reset();
         this.reset();
