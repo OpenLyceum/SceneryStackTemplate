@@ -132,7 +132,7 @@ For an unused app-local export, remove `export` instead of tagging. For an inten
 for tests, document why direct testing is needed and use `@internal` (honored in Knip production mode).
 Review production findings first; do not blanket-tag every export used only by tests.
 
-Knip runs in a separate required CI job after reviewing both default and production baselines (`npm run check:unused` / `npm run knip` locally).
+Knip runs as a required step of the CI build job after reviewing both default and production baselines (`npm run check:unused` / `npm run knip` locally).
 Its Vite/Vitest/Playwright plugins discover the standard entry points; `knip.json` defines the
 project scope (`src/**/*.ts!` includes production mode) and enables entry-export checks,
 circular-dependency reporting, and failing config hints. The template declares only its three documented
