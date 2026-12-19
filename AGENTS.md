@@ -100,8 +100,9 @@ flat buttons, editable fields) keeps readable contrast automatically.
 
 This template is the **canonical accessibility reference** for OpenLyceum sims. It ships with
 the three required layers wired up: PDOM names, a `SimScreenSummaryContent`, and an explicit
-`pdomOrder` + `SimKeyboardHelpContent`. A11y strings live under the `a11y` key in each locale
-JSON, exposed via `StringManager.getA11yStrings()`. When building a real sim, make
+`pdomOrder` + `SimKeyboardHelpContent`. A11y strings live under `a11y.<screenKey>` in each locale
+JSON (one group per `screens` key), exposed via `StringManager.getA11yStrings()` (whole tree) and
+`getSimA11yStrings()` (this screen). When building a real sim, make
 `currentDetailsContent` a live `DerivedProperty` over model state and add `accessibleName`s to
 every interactive node. Full convention and checklist: [Baton/ACCESSIBILITY.md](https://github.com/OpenLyceum/Baton/blob/main/ACCESSIBILITY.md).
 

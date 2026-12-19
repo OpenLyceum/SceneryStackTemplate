@@ -4,18 +4,20 @@
     "sim": "Simulación"
   },
   "a11y": {
-    "screenSummary": {
-      "playArea": "El área de juego muestra el contenido principal de la simulación.",
-      "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-      "interactionHint": "Explora la simulación interactuando con sus controles."
-    },
-    "currentDetails": "La simulación está en su estado inicial.",
-    "controls": {
-      "exampleControl": "Control de ejemplo",
-      "resetAllHelp": "Devuelve la simulación a su estado inicial."
-    },
-    "responses": {
-      "resetAll": "La simulación se ha restablecido a su estado inicial."
+    "sim": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra el contenido principal de la simulación.",
+        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
+        "interactionHint": "Explora la simulación interactuando con sus controles."
+      },
+      "currentDetails": "La simulación está en su estado inicial.",
+      "controls": {
+        "exampleControl": "Control de ejemplo",
+        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+      },
+      "responses": {
+        "resetAll": "La simulación se ha restablecido a su estado inicial."
+      }
     }
   },
   "preferences": {

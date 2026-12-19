@@ -4,18 +4,20 @@
     "sim": "Simulation"
   },
   "a11y": {
-    "screenSummary": {
-      "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-      "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-      "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
-    },
-    "currentDetails": "La simulation est dans son état initial.",
-    "controls": {
-      "exampleControl": "Contrôle d'exemple",
-      "resetAllHelp": "Ramène la simulation à son état initial."
-    },
-    "responses": {
-      "resetAll": "La simulation a été réinitialisée à son état initial."
+    "sim": {
+      "screenSummary": {
+        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
+        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
+        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+      },
+      "currentDetails": "La simulation est dans son état initial.",
+      "controls": {
+        "exampleControl": "Contrôle d'exemple",
+        "resetAllHelp": "Ramène la simulation à son état initial."
+      },
+      "responses": {
+        "resetAll": "La simulation a été réinitialisée à son état initial."
+      }
     }
   },
   "preferences": {
