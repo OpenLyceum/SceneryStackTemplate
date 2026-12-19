@@ -17,6 +17,15 @@
  * 2. Add the same key + translated value to ALL other locale files
  *    (TypeScript will show an error here if any locale is missing a key)
  * 3. Expose the new StringProperty via a new getter method below
+ *
+ * ── JSON and getter layout (fleet standard, see Baton CONVENTIONS.md §4) ──────
+ * Top-level keys, in order: "title", "screens", domain groups, "a11y", "preferences".
+ * Accessibility text is nested per screen: "a11y.<screenKey>" matches "screens.<screenKey>";
+ * text shared by several screens goes in "a11y.common".
+ * Getters: getTitleStringProperty, getScreenNames, getA11yStrings (whole a11y tree),
+ * get<Screen>A11yStrings (one screen), getPreferences, and get<Group>Strings for every
+ * other top-level group. Fill {{placeholders}} with PatternStringProperty or
+ * StringUtils.fillIn, never String.replace.
  */
 
 import type { ReadOnlyProperty } from "scenerystack/axon";
@@ -47,11 +56,11 @@ const stringProperties = LocalizedString.getNestedStringProperties({
 
 // seed:reference-string-types:start
 /**
- * Explicit `a11y` shape exposed by {@link StringManager.getA11yStrings}.
- * Keep this in sync with the `a11y` key in `strings_en.json` — a locale key
- * rename that is not mirrored here fails at the getter return (not silently).
+ * Explicit shape of one screen's `a11y.<screenKey>` group, exposed by
+ * {@link StringManager.getSimA11yStrings}. Keep this in sync with `strings_en.json` —
+ * a locale key rename that is not mirrored here fails at the getter return (not silently).
  */
-export type SimA11yStrings = {
+export type SimScreenA11yStrings = {
   readonly screenSummary: {
     readonly playAreaStringProperty: ReadOnlyProperty<string>;
     readonly controlAreaStringProperty: ReadOnlyProperty<string>;
@@ -65,6 +74,11 @@ export type SimA11yStrings = {
   readonly responses: {
     readonly resetAllStringProperty: ReadOnlyProperty<string>;
   };
+};
+
+/** Explicit `a11y` tree exposed by {@link StringManager.getA11yStrings}: one group per screen. */
+export type SimA11yStrings = {
+  readonly sim: SimScreenA11yStrings;
 };
 
 /**
@@ -117,20 +131,28 @@ export class StringManager {
   }
 
   /**
-   * Accessibility (Interactive Description) StringProperties.
+   * Accessibility (Interactive Description) StringProperties for every screen.
    *
-   * Returns the reactive `a11y` string tree used by the parallel DOM:
+   * Returns the whole reactive `a11y` tree, one group per screen key. Screens
+   * normally read their own group through {@link getSimA11yStrings}.
+   */
+  public getA11yStrings(): SimA11yStrings {
+    return stringProperties.a11y;
+  }
+
+  /**
+   * The Sim screen's `a11y.sim` group, used by the parallel DOM:
    *   - `screenSummary.*` — play-area / control-area overview and an interaction
    *     hint, read by `SimScreenSummaryContent`.
    *   - `currentDetails` — a paragraph describing the simulation's current state.
    *     In a real sim, derive a live version from model Properties (see
    *     LunarLander's ScreenSummaryContent for the canonical pattern).
    *
-   * Add `accessibleName` / `accessibleHelpText` strings for individual controls
-   * to the `a11y` group too, then read them through this same nested tree.
+   * Add `accessibleName` / `accessibleHelpText` strings for this screen's controls
+   * to the same group.
    */
-  public getA11yStrings(): SimA11yStrings {
-    return stringProperties.a11y;
+  public getSimA11yStrings(): SimScreenA11yStrings {
+    return stringProperties.a11y.sim;
   }
 
   /**

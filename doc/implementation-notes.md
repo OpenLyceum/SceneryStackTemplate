@@ -107,7 +107,7 @@ The template is the **canonical OpenLyceum a11y reference**:
 - PDOM `accessibleName` on interactive nodes (prefer live `StringProperty`s).
 - `SimScreenSummaryContent` with a live `currentDetailsContent` `DerivedProperty` over model state.
 - Explicit `pdomOrder` + `SimKeyboardHelpContent`.
-- Strings under `a11y` in locale JSON → `StringManager.getA11yStrings()`.
+- Strings under `a11y.<screenKey>` in locale JSON → `StringManager.getSimA11yStrings()` (per screen) and `getA11yStrings()` (whole tree).
 
 Full checklist: [Baton/ACCESSIBILITY.md](https://github.com/OpenLyceum/Baton/blob/main/ACCESSIBILITY.md).
 

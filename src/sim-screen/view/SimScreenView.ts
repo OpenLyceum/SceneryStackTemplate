@@ -82,7 +82,7 @@ export class SimScreenView extends ScreenView {
     // Announce the outcome of main interactions via `accessibleContextResponse*`
     // options, `addAccessibleContextResponse(...)`, or slider
     // `pdomCreateContextResponseAlert` (reuse an `Utterance` for repeated alerts).
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getSimA11yStrings();
 
     // seed:accessible-control:start
     // Example (uncomment and adapt when you add a real control):

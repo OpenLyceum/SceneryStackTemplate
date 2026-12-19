@@ -220,7 +220,7 @@ function transformPrototype(text: string, screen: ScreenSpec, simPrefix: string)
     ["SimScreenView", `${screen.pascal}ScreenView`],
     ["SimScreen", `${screen.pascal}Screen`],
     ["SimModel", `${screen.pascal}Model`],
-    ["getA11yStrings()", `get${screen.pascal}A11yStrings()`],
+    ["getSimA11yStrings()", `get${screen.pascal}A11yStrings()`],
     [".simStringProperty", `.${screen.key}StringProperty`],
   ];
   for (const [from, to] of pairs) {
@@ -466,6 +466,11 @@ ${nameReturns}
     };
   }
 
+  /** Accessibility strings for every screen, one group per screen key. */
+  public getA11yStrings() {
+    return stringProperties.a11y;
+  }
+
 ${a11yGetters}
 
   /**
@@ -569,7 +574,7 @@ function updateDocs(screens: ScreenSpec[], simPrefix: string): void {
     ["SimScreenOptions", `${first.pascal}ScreenOptions`],
     ["SimScreen", `${first.pascal}Screen`],
     ["SimModel", `${first.pascal}Model`],
-    ["getA11yStrings()", `get${first.pascal}A11yStrings()`],
+    ["getSimA11yStrings()", `get${first.pascal}A11yStrings()`],
     ["{SimName}ScreenIcons", `${simPrefix}ScreenIcons`],
   ];
 
