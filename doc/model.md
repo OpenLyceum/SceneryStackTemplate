@@ -6,7 +6,9 @@ terms appropriate for an educator. It is the companion to
 
 > **Replace this entire file when forking.** The template ships with no domain physics — only the
 > section structure below. Real OpenLyceum sims (e.g. Stern Gerlach, Light Propagation) fill each
-> section with equations, ranges, and simplifications verified against their model code.
+> section with equations, ranges, and simplifications verified against their model code. The
+> shared outline and review process are in
+> [Baton `doc/sim-docs.md`](https://github.com/OpenLyceum/Baton/blob/main/doc/sim-docs.md).
 
 ## Overview
 
@@ -47,4 +49,5 @@ resistance, point masses, instantaneous response), so educators can set expectat
 
 ## References
 
-*Optional: textbook sections, papers, or standards the model is based on.*
+*Textbook sections, papers, data sets, or upstream sims the model is based on. Required whenever
+external material informs the model.*

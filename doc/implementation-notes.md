@@ -1,8 +1,11 @@
 # Implementation Notes - SceneryStack Template
 
 Developer-facing notes on the **SceneryStackTemplate** scaffold. **Replace and expand this file when
-forking** to describe your sim's real architecture (see Stern Gerlach or Light Propagation for
-target quality). Until then, this documents what the template provides out of the box.
+forking** to describe your sim's real architecture, following the outline in
+[Baton `doc/sim-docs.md`](https://github.com/OpenLyceum/Baton/blob/main/doc/sim-docs.md)
+(Architecture, Key design decisions, sim-specific sections, Testing). The sections below about
+the template itself (forking checklist, multi-screen, PWA, stubs) do not belong in a sim's notes.
+Until then, this documents what the template provides out of the box.
 
 ## Architecture Overview
 
