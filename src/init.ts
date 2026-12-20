@@ -45,4 +45,9 @@ init({
   // Enables the "Projector Mode" color profile alongside the default dark theme.
   // Required when supportsProjectorMode: true is used in PreferencesModel (src/main.ts).
   colorProfiles: ["default", "projector"],
+
+  // Accessibility features follow Baton ACCESSIBILITY.md → Feature flags.
+  // Interactive description, interactive highlights and pan/zoom default to true; leave them
+  // unset and never set them to false. To opt in to sound or voicing, add supportsSound: true or
+  // supportsVoicing: true here AND the matching audioOptions flag in src/main.ts.
 });
