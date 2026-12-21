@@ -121,18 +121,10 @@ function parseScreens(raw: string | undefined): ScreenSpec[] {
     };
     const id = pkg.name && pkg.name !== "scenerystack-template" ? pkg.name : "sim";
     const titleGuess =
-      // Prefer vite/html title already rewritten by rename
+      // Prefer the display title already set in sim.config.json (index.html reads it from there)
       (() => {
-        try {
-          const html = readFileSync(join(ROOT, "index.html"), "utf8");
-          const m = html.match(/<title>([^<]+)<\/title>/);
-          if (m?.[1] && m[1] !== "SceneryStack Template") {
-            return m[1].trim();
-          }
-        } catch {
-          // ignore
-        }
-        return null;
+        const title = readSimConfigTitle();
+        return title && title !== "SceneryStack Template" ? title : null;
       })() ?? kebabToPascal(id);
     return [specFromParts(toKebab(id), titleGuess)];
   }
@@ -1111,20 +1103,22 @@ function updateSoakSuite(screens: ScreenSpec[], simPrefix: string): void {
   console.log(`  updated  ${relative(ROOT, soakPath)}`);
 }
 
+/** The sim's display title from sim.config.json, or null when it is missing or unreadable. */
+function readSimConfigTitle(): string | null {
+  try {
+    const config = JSON.parse(readFileSync(join(ROOT, "sim.config.json"), "utf8")) as { title?: unknown };
+    return typeof config.title === "string" && config.title.trim() !== "" ? config.title.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
 function writeSeedDocs(simPrefix: string, screens: ScreenSpec[], args: ScaffoldArgs): void {
   const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as {
     name?: string;
     description?: string;
   };
-  const displayName = (() => {
-    try {
-      const html = readFileSync(join(ROOT, "index.html"), "utf8");
-      const m = html.match(/<title>([^<]+)<\/title>/);
-      return m?.[1]?.trim() || simPrefix;
-    } catch {
-      return simPrefix;
-    }
-  })();
+  const displayName = readSimConfigTitle() || simPrefix;
   const first = screens[0];
   if (!first) {
     return;

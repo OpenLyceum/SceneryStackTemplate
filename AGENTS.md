@@ -338,7 +338,8 @@ tests and other template-only files are removed by `--fix`).
 5. **Colors** — edit `*Colors.ts` (`default` + `projector` profiles per property), one
    `new ProfileColorProperty(Namespace, name, { default, projector })` per entry — no local helper
 6. **Description** — replace the rename placeholder (`A SceneryStack simulation: …`) with a real
-   one-sentence `package.json` `description`; `index.html` / PWA read `%SIM_DESCRIPTION%`
+   one-sentence `package.json` `description`; `index.html` / PWA read `%SIM_DESCRIPTION%`.
+   `index.html` is template-owned: its title, theme color and body background come from `sim.config.json`
 7. **Placeholders** — `scaffold-screens` already strips `exampleToggle` / `exampleControl` and
    unused starters on forks; only revisit if you skipped scaffold or passed `--with-time-model` /
    `--with-control-options` without using them
