@@ -27,6 +27,9 @@ type SimConfig = {
   pwaId?: string;
 };
 
+/** Bundled dependencies' licenses, written to dist/ by `build.license`; Baton's check-pwa asserts it. */
+const THIRD_PARTY_LICENSES = "third-party-licenses.md";
+
 const PERMISSION_FEATURES = ["camera", "microphone", "geolocation"] as const;
 type PermissionFeature = (typeof PERMISSION_FEATURES)[number];
 
@@ -314,6 +317,9 @@ export default defineConfig(({ mode }) => {
       // SceneryStack bundles exceed Vite's default 500 kB chunk warning.
       chunkSizeWarningLimit: 5000,
       rolldownOptions: { onLog: onBundlerLog },
+      // Licenses of every bundled dependency, served next to the app (AGPL: users get the
+      // notices with the code). Single-file builds stay one file.
+      license: single ? false : { fileName: THIRD_PARTY_LICENSES },
       ...(single && {
         // Inline every imported asset as a base64 data URI instead of emitting files.
         assetsInlineLimit: INLINE_LIMIT_BYTES,

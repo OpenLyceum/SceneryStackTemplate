@@ -18,10 +18,11 @@ tsconfig.tsbuildinfo
 .env.local
 .env.*.local
 
-# Test output
+# Test output (Vitest 5 keeps reports, attachments and --last-failed state in .vitest/)
 coverage/
 playwright-report/
 test-results/
+.vitest/
 
 # Editor directories and files
 .vscode/*

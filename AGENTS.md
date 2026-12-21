@@ -180,6 +180,8 @@ bindings of axon `*Property` types whose name does not end in `Property`.
 `new RichText(...)` (use a `*StringProperty`; symbols, units, formulas and tags pass).
 `no-inline-color.grit` flags `new Color(...)` with only literal arguments and string
 `fill`/`stroke` values outside `*Colors.ts` (computed colors and invisible hit areas pass).
+The `toFixed`, `Math.random` and `Math.round` plugins carry rewrites: `npx biome check --write
+--unsafe` applies them, then add the `scenerystack/dot` import by hand.
 `tests/biome-plugins.node-test.ts` holds positive and negative fixtures for each, and runs
 under `npm run test:architecture`. Add a fixture for any false positive before changing a pattern.
 For a deliberate exception, suppress the line with
