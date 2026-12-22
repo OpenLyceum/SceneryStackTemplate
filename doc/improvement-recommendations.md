@@ -18,15 +18,16 @@ Any change to that policy belongs in Baton and its compliance rules before propa
 ### 2. Align local Node selection with CI's Node 26 (done)
 
 The template declares `engines.node: ">=26"` (matching CI's Node 26) and a
-`devEngines.runtime` entry with `onFail: "error"`, so npm refuses to install or run
-scripts on an older local Node. Baton's compliance rule and template manifest require
+`devEngines.runtime` entry with `onFail: "warn"`, so npm warns on an older local
+Node. It was `"error"` until December 2026; that made Dependabot security updates fail,
+because Dependabot runs an older Node. Baton's compliance rule and template manifest require
 both, so propagate any change through Baton first. No `.nvmrc` is needed; select the
 version locally with `nvm alias default 26`.
 
 ### 9. Decide whether to add a fleet `.npmrc`
 
-The template has no root `.npmrc`. `devEngines` (#2) already enforces the local Node version, so
-`engine-strict` is unnecessary; make an explicit decision on `fund` and `save-exact` before introducing defaults.
+The template has no root `.npmrc`. `devEngines` (#2) already warns about an old local Node, and
+`engine-strict` would block Dependabot security updates; make an explicit decision on `fund` and `save-exact` before introducing defaults.
 A new template-owned file also needs Baton's root-file allowlist and template manifest
 updated before it can be propagated. Keep the decision centralized rather than
 adding different npm policies in individual simulations.
