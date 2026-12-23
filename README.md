@@ -32,23 +32,29 @@ npm start        # dev server → http://localhost:5173
 |---|---|
 | `npm start` / `npm run dev` | Start Vite dev server |
 | `npm run build` | Type-check + production build → `dist/` |
+| `npm run build:single` | Type-check + self-contained single-file HTML build |
 | `npm run preview` | Preview the production build locally |
 | `npm test` | Run Vitest unit tests (includes memory-leak suite) |
-| `npm run test:fuzz` | Optional Playwright fuzz smoke: pointer (`?fuzz`) + keyboard (`?fuzzBoard`), with `?ea`, 30s each |
+| `npm run test:watch` | Vitest in watch mode |
+| `npm run test:fuzz` | Playwright fuzz smoke: pointer (`?fuzz`) + keyboard (`?fuzzBoard`), with `?ea`, 30s each |
 | `npm run test:fuzz -- 90` | Same fuzz for 90 seconds (`--duration 90` or `FUZZ_DURATION=90` also work) |
 | `npm run test:fuzz:quick` | Shorter fuzz smoke (10s) |
 | `npm run test:fuzz:long` | Longer fuzz smoke (300s) |
-| `npm run test:soak` | By-hand leak soaks: headless (`tests/soak/headless.soak.ts`), then browser (`tests/soak/browser.spec.ts`) |
-| `npm run check` | TypeScript type check |
+| `npm run test:soak` | By-hand leak soaks: headless, then browser |
+| `npm run test:soak:headless` | Headless soak only (`tests/soak/headless.soak.ts`) |
+| `npm run test:soak:browser` | Browser soak only (`tests/soak/browser.spec.ts`) |
+| `npm run test:architecture` | Node tests of the dependency-cruiser and Biome plugin rules |
+| `npm run check` | TypeScript type check (sources, scripts and tests) |
+| `npm run watch` | TypeScript type check in watch mode |
 | `npm run lint` | Biome check (warnings fail too) |
-| `npm run check:unused` / `npm run knip` | Report unused files, exports, and dependencies (manual check) |
-| `npm run check:architecture` | dependency-cruiser layer and cycle rules on `src/` (manual check) |
+| `npm run check:unused` / `npm run knip` | Report unused files, exports, and dependencies (also a required CI step) |
+| `npm run check:architecture` | dependency-cruiser layer and cycle rules on `src/` (also in pre-push, release and CI) |
 | `npm run format` | Auto-format all files |
 | `npm run fix` | Lint + auto-fix |
 | `npm run icons` | Regenerate PNG icons from `public/icons/icon.svg` |
 | `npm run rename` | Sim-level fork/rename (`--id`, `--name`) |
 | `npm run scaffold-screens` | Emit N fleet-named screen packages from `sim-screen/` (`--shared-model` optional) |
-| `npm run release` | `check && lint && build && test`, then version patch + push tags |
+| `npm run release` | `check && lint && check:architecture && build && test`, then version patch + push tags |
 | `npm run clean` | Remove `dist/` |
 
 New sims start at `version: "0.0.0"` in `package.json`. Bump only when cutting a release (for example `npm version patch` and a matching git tag). Keep `name` in kebab-case; it is separate from the SceneryStack sim identifier in `src/init.ts`, which reads its `version` from `package.json`.
@@ -65,7 +71,7 @@ New sims start at `version: "0.0.0"` in `package.json`. Bump only when cutting a
 
 ## License
 
-GNU Affero General Public License v3.0 — see [OpenLyceum org license](https://github.com/OpenLyceum/.github/blob/main/LICENSE).
+GNU Affero General Public License v3.0 or later — see [OpenLyceum org license](https://github.com/OpenLyceum/.github/blob/main/LICENSE).
 
 ## Contributing
 
