@@ -57,17 +57,17 @@
     "scenerystack": "^3.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@playwright/test": "^1.66.1",
     "@swc/core": "^1.16.32",
     "@types/node": "^26.6.12",
     "dependency-cruiser": "^18.9.1",
     "happy-dom": "^21.0.4",
-    "knip": "^6.57.0",
+    "knip": "^6.58.0",
     "png-to-ico": "^3.0.2",
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   },
